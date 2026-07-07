@@ -1,0 +1,126 @@
+/* ── page & element reveals ── */
+@keyframes rise-in{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes fade-in{ from{opacity:0;} to{opacity:1;} }
+
+@keyframes scale-in{
+  from{opacity:0;transform:scale(.97);}
+  to{opacity:1;transform:scale(1);}
+}
+
+.page{animation:rise-in .35s var(--ease-out);}
+
+.stagger > *{
+  opacity:0;
+  animation:rise-in .5s var(--ease-out) forwards;
+}
+.stagger > *:nth-child(1){animation-delay:.03s;}
+.stagger > *:nth-child(2){animation-delay:.08s;}
+.stagger > *:nth-child(3){animation-delay:.13s;}
+.stagger > *:nth-child(4){animation-delay:.18s;}
+.stagger > *:nth-child(5){animation-delay:.23s;}
+.stagger > *:nth-child(6){animation-delay:.28s;}
+
+/* ── the shuttle: signature loading motif (replaces generic spinner) ──
+   A loom shuttle threads back and forth across a warp track, leaving
+   a weft trail. Used everywhere the app is waiting on the ML/API. */
+.shuttle-loader{
+  --track-w:120px;
+  width:var(--track-w);
+  height:22px;
+  position:relative;
+  margin:0 auto 14px;
+}
+.shuttle-loader .warp{
+  position:absolute;
+  top:50%;left:0;right:0;
+  height:1px;
+  background:repeating-linear-gradient(90deg,var(--border-strong) 0 3px,transparent 3px 7px);
+  transform:translateY(-50%);
+}
+.shuttle-loader .weft{
+  position:absolute;
+  top:50%;left:0;
+  height:2px;width:0;
+  background:linear-gradient(90deg,var(--loom-dim),var(--loom));
+  transform:translateY(-50%);
+  animation:weft-grow 1.6s var(--ease-out) infinite;
+}
+.shuttle-loader .bobbin{
+  position:absolute;
+  top:50%;left:0;
+  width:12px;height:12px;
+  margin-top:-6px;margin-left:-6px;
+  background:var(--loom);
+  border-radius:3px;
+  box-shadow:0 0 10px rgba(62,207,126,0.6);
+  animation:shuttle-move 1.6s var(--ease-out) infinite;
+}
+@keyframes shuttle-move{
+  0%{left:0;transform:translateY(-50%) rotate(0deg);}
+  48%{left:100%;transform:translateY(-50%) rotate(0deg);}
+  50%{left:100%;transform:translateY(-50%) rotate(180deg);}
+  98%{left:0;transform:translateY(-50%) rotate(180deg);}
+  100%{left:0;transform:translateY(-50%) rotate(360deg);}
+}
+@keyframes weft-grow{
+  0%{width:0;left:0;}
+  48%{width:100%;left:0;}
+  50%{width:0;left:100%;}
+  98%{width:100%;left:0;}
+  100%{width:0;left:0;}
+}
+.loading-text{
+  text-align:center;font-size:12px;color:var(--ink-muted);
+  letter-spacing:.02em;
+}
+
+/* ── ambient woven backdrop for the auth screen ── */
+.weave-field{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;
+}
+.weave-field svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  opacity:0.5;
+}
+.weave-strand{
+  animation:strand-drift 22s ease-in-out infinite;
+  transform-origin:center;
+}
+.weave-strand:nth-child(odd){animation-duration:26s;animation-direction:reverse;}
+@keyframes strand-drift{
+  0%,100%{transform:translateX(0) translateY(0);}
+  50%{transform:translateX(-14px) translateY(8px);}
+}
+
+/* ── woven divider: used sparingly under headers as the signature accent ── */
+.loom-rule{
+  height:3px;width:46px;border-radius:2px;
+  background:repeating-linear-gradient(90deg,var(--loom) 0 6px, var(--indigo) 6px 12px);
+  background-size:200% 100%;
+  animation:loom-weave 3s linear infinite;
+}
+@keyframes loom-weave{
+  from{background-position:0 0;}
+  to{background-position:24px 0;}
+}
+
+/* ── hover micro-interactions ── */
+.nav-item,.btn-primary,.btn-full,.btn-ghost,.stat-card,.card,.result-block,.auth-tab{
+  transition:background .18s var(--ease-out), border-color .18s var(--ease-out),
+             transform .18s var(--ease-out), box-shadow .18s var(--ease-out), color .18s var(--ease-out);
+}
+.btn-primary:active,.btn-full:active{transform:scale(.97);}
+.stat-card:hover,.card:hover{border-color:var(--border-strong);}
+
+/* ── animated counters ── */
+.count-up{display:inline-block;}
+
+/* ── progress fill grow-in ── */
+.progress-fill{transition:width 1s var(--ease-out);}
+
+/* ── pulse dot for "live" AI states ── */
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.8);}}
+.ai-dot{animation:pulse-dot 1.4s ease-in-out infinite;}

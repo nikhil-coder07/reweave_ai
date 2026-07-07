@@ -1,0 +1,94 @@
+/* ── shared "3-up stat tile" pattern (forecast, dye) ── */
+.tile-row{display:grid;gap:10px;margin-bottom:16px;}
+.tile-row.cols-3{grid-template-columns:repeat(3,1fr);}
+.tile-row.cols-2{grid-template-columns:1fr 1fr;}
+.tile{
+  text-align:center;background:var(--surface-2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:14px;
+}
+.tile b{
+  display:block;font-family:var(--font-mono);font-size:21px;font-weight:600;margin-bottom:3px;
+}
+.tile span{font-size:11px;color:var(--ink-dim);}
+
+/* ── manufacturability score ring block (waste analyzer) ── */
+.score-hero{
+  text-align:center;background:var(--surface-2);border-radius:var(--radius-sm);
+  padding:18px;margin-bottom:16px;border:1px solid var(--border);
+}
+.score-hero b{
+  font-family:var(--font-display);font-size:34px;font-weight:600;color:var(--loom);
+  display:block;
+}
+.score-hero span{font-size:11px;color:var(--ink-dim);}
+
+.rank-row{display:flex;justify-content:space-between;align-items:center;}
+.rank-num{font-family:var(--font-mono);font-weight:700;font-size:13px;margin-right:10px;}
+
+/* ── waste forecast category bars ── */
+.breakdown-row{margin-bottom:13px;}
+.breakdown-head{display:flex;justify-content:space-between;margin-bottom:5px;}
+.breakdown-head .label{font-size:12px;font-weight:500;}
+.breakdown-head .val{font-family:var(--font-mono);font-size:12px;font-weight:600;}
+.breakdown-track{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;margin-bottom:4px;}
+.breakdown-fill{height:100%;border-radius:3px;width:0;transition:width 1s var(--ease-out);}
+.breakdown-reuse{font-size:10.5px;color:var(--ink-muted);}
+
+/* ── cutting layout canvas ── */
+.layout-meta{margin-bottom:12px;font-size:11px;color:var(--ink-muted);}
+.layout-svg-wrap{background:var(--surface-2);border-radius:var(--radius-sm);border:1px solid var(--border);overflow:hidden;}
+.layout-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0;}
+.layout-stats .item{text-align:center;}
+.layout-stats .item b{font-family:var(--font-mono);font-size:19px;font-weight:600;display:block;}
+.layout-stats .item span{font-size:11px;color:var(--ink-dim);}
+
+.silhouette-wrap{text-align:center;}
+.silhouette-frame{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:26px;display:inline-block;
+}
+
+/* ── marketplace ── */
+.match-block{margin-bottom:10px;}
+.match-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.match-score{text-align:center;}
+.match-score b{font-family:var(--font-display);font-size:21px;font-weight:600;display:block;line-height:1;}
+.match-score span{font-size:9px;color:var(--ink-muted);}
+.match-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.match-bar-row .lbl{font-size:10px;color:var(--ink-muted);width:52px;flex-shrink:0;}
+.match-bar-track{flex:1;height:4px;background:var(--surface);border-radius:2px;overflow:hidden;}
+.match-bar-fill{height:100%;border-radius:2px;width:0;transition:width .8s var(--ease-out);}
+.match-bar-val{font-family:var(--font-mono);font-size:10px;font-weight:600;width:28px;text-align:right;}
+
+.listing-section-label{
+  font-size:11px;font-weight:600;color:var(--ink-dim);margin-bottom:10px;
+  text-transform:uppercase;letter-spacing:.06em;
+}
+.listing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px;}
+@media (max-width:1100px){.listing-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ── analytics ── */
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.impact-tile{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;}
+.impact-tile b{font-family:var(--font-mono);font-size:21px;font-weight:600;display:block;}
+.impact-tile span{font-size:11px;color:var(--ink-dim);margin-top:4px;display:block;}
+
+.score-analytics-grid{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-bottom:20px;}
+.circular-score-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:22px;text-align:center;}
+.circular-score-card .big{font-family:var(--font-display);font-size:50px;font-weight:600;line-height:1;}
+.circular-score-card .caption{font-size:12px;color:var(--ink-dim);margin-top:4px;}
+.circular-score-card .label{font-size:13px;font-weight:600;margin-top:6px;}
+.circular-score-card .track{margin-top:14px;height:6px;background:var(--surface);border-radius:3px;overflow:hidden;}
+.circular-score-card .fill{height:100%;border-radius:3px;width:0;transition:width 1.1s var(--ease-out);}
+
+.history-panel{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;}
+.history-panel .head{font-size:12px;font-weight:600;color:var(--ink-dim);margin-bottom:12px;}
+.history-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);}
+.history-row:last-child{border-bottom:none;}
+.history-row .name{font-size:13px;font-weight:500;}
+.history-row .meta{font-size:11px;color:var(--ink-muted);margin-top:2px;}
+.history-row .right{text-align:right;font-family:var(--font-mono);font-size:11px;}
+
+@media (max-width:900px){
+  .impact-grid,.score-analytics-grid,.layout-stats,.tile-row.cols-3{grid-template-columns:repeat(2,1fr);}
+}

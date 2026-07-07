@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root{
+  /* ── surface ── */
+  --bg:#0a0d09;
+  --bg-elevated:#0d100b;
+  --surface:#12160f;
+  --surface-2:#191f15;
+  --surface-3:#212a1b;
+  --border:rgba(238,241,234,0.08);
+  --border-strong:rgba(238,241,234,0.16);
+
+  /* ── ink ── */
+  --ink:#eef1ea;
+  --ink-dim:rgba(238,241,234,0.56);
+  --ink-muted:rgba(238,241,234,0.32);
+  --ink-faint:rgba(238,241,234,0.14);
+
+  /* ── dye-vat accents (grounded in the actual dyeing process) ── */
+  --loom:#3ecf7e;         /* fresh-cut cotton / circularity */
+  --loom-dim:#1f8a52;
+  --loom-glow:rgba(62,207,126,0.14);
+  --loom-ink:#06170e;
+
+  --indigo:#6c8ee8;       /* indigo dye vat */
+  --indigo-dim:#3d5aad;
+  --indigo-glow:rgba(108,142,232,0.14);
+
+  --madder:#d1642f;       /* madder-root rust, used for waste/alerts */
+  --madder-glow:rgba(209,100,47,0.15);
+
+  --turmeric:#e2a940;     /* turmeric dye, used for caution/energy */
+  --turmeric-glow:rgba(226,169,64,0.15);
+
+  /* ── type ── */
+  --font-display:'Fraunces', ui-serif, Georgia, serif;
+  --font-ui:'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* ── shape / space ── */
+  --radius-lg:18px;
+  --radius:12px;
+  --radius-sm:8px;
+  --radius-pill:999px;
+
+  --shadow-1:0 1px 2px rgba(0,0,0,0.4);
+  --shadow-2:0 8px 24px -8px rgba(0,0,0,0.55);
+  --shadow-glow-loom:0 0 0 1px rgba(62,207,126,0.18), 0 8px 30px -8px rgba(62,207,126,0.25);
+
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}

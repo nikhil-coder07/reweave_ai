@@ -1,0 +1,444 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ReWeave AI — Circular Textile Intelligence</title>
+
+<link rel="stylesheet" href="{% static 'css/tokens.css' %}"/>
+<link rel="stylesheet" href="{% static 'css/base.css' %}"/>
+<link rel="stylesheet" href="{% static 'css/animations.css' %}"/>
+<link rel="stylesheet" href="{% static 'css/components.css' %}"/>
+<link rel="stylesheet" href="{% static 'css/layout.css' %}"/>
+<link rel="stylesheet" href="{% static 'css/auth.css' %}"/>
+<link rel="stylesheet" href="{% static 'css/pages.css' %}"/>
+</head>
+<body>
+
+<!-- ══════════════ AUTH SCREEN ══════════════ -->
+<div id="auth-screen">
+
+  <div class="auth-hero">
+    <div class="weave-field">
+      <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+        <g class="weave-strand" stroke="#3ecf7e" stroke-width="1" opacity="0.35">
+          <line x1="0" y1="80" x2="600" y2="80"/><line x1="0" y1="160" x2="600" y2="160"/>
+          <line x1="0" y1="240" x2="600" y2="240"/><line x1="0" y1="320" x2="600" y2="320"/>
+          <line x1="0" y1="400" x2="600" y2="400"/><line x1="0" y1="480" x2="600" y2="480"/>
+          <line x1="0" y1="560" x2="600" y2="560"/><line x1="0" y1="640" x2="600" y2="640"/>
+          <line x1="0" y1="720" x2="600" y2="720"/>
+        </g>
+        <g class="weave-strand" stroke="#6c8ee8" stroke-width="1" opacity="0.28">
+          <line x1="60" y1="0" x2="60" y2="800"/><line x1="150" y1="0" x2="150" y2="800"/>
+          <line x1="240" y1="0" x2="240" y2="800"/><line x1="330" y1="0" x2="330" y2="800"/>
+          <line x1="420" y1="0" x2="420" y2="800"/><line x1="510" y1="0" x2="510" y2="800"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="auth-hero-top">
+      <div class="auth-logo-icon">🧵</div>
+      <div>
+        <div class="auth-logo-text">ReWeave AI</div>
+      </div>
+    </div>
+
+    <div class="auth-hero-copy">
+      <span class="eyebrow">Circular textile intelligence</span>
+      <h1>Every offcut has <em>a second life</em>.<br/>Your looms just need to see it.</h1>
+      <p>Local ML models turn leftover fabric, dye batches and cutting plans into measurable savings — no external APIs, no data leaving your factory floor.</p>
+      <div class="loom-rule" style="margin-top:22px;"></div>
+      <div class="auth-hero-stats">
+        <div class="stat"><b>6</b><span>AI modules</span></div>
+        <div class="stat"><b>100%</b><span>Runs on-device</span></div>
+        <div class="stat"><b>0</b><span>External API calls</span></div>
+      </div>
+    </div>
+
+    <div></div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="auth-logo-icon">🧵</div>
+        <div class="auth-logo-text">ReWeave AI</div>
+      </div>
+      <div class="auth-title">Sign in to your factory workspace</div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Login</button>
+        <button class="auth-tab" data-auth-tab="register">Register Factory</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="login-form" class="auth-form">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" id="login-email" type="email" placeholder="factory@email.com"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="login-pass" type="password" placeholder="••••••••"/>
+        </div>
+        <div class="field-error" id="login-error"></div>
+        <button class="btn-full" onclick="doLogin()">Login</button>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="register-form" class="auth-form" style="display:none;">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" id="reg-name" type="text" placeholder="Your name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" id="reg-email" type="email" placeholder="factory@email.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="reg-pass" type="password" placeholder="Min 6 characters"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Factory Name</label>
+          <input class="form-input" id="reg-factory" type="text" placeholder="Kalki Textiles"/>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <input class="form-input" id="reg-loc" type="text" placeholder="Coimbatore, TN"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Factory Type</label>
+            <select class="form-select" id="reg-type">
+              <option>Weaving</option><option>Dyeing</option><option>Garment</option><option>Knitting</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-error" id="reg-error"></div>
+        <button class="btn-full" onclick="doRegister()">Register Factory</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ APP SCREEN ══════════════ -->
+<div id="app-screen">
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🧵</div>
+      <div>
+        <div class="logo-text">ReWeave AI</div>
+        <div class="logo-sub">Circular Intelligence</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">Platform</div>
+    <button class="nav-item active" data-page="dashboard">📊 Dashboard</button>
+
+    <div class="sidebar-section">AI Modules</div>
+    <button class="nav-item" data-page="forecast">📈 Waste Forecaster <span class="nav-badge">New</span></button>
+    <button class="nav-item" data-page="cutting">✂️ Cutting Optimizer</button>
+    <button class="nav-item" data-page="dye">🎨 Dye Optimizer</button>
+
+    <div class="sidebar-section">More</div>
+    <button class="nav-item" data-page="marketplace">🔄 Marketplace <span class="nav-badge">New</span></button>
+    <button class="nav-item" data-page="analytics">📈 Analytics</button>
+
+    <div class="sidebar-footer">
+      <div class="factory-tag">
+        <div class="fname" id="sidebar-factory">Loading...</div>
+        <div class="floc" id="sidebar-loc"></div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="page-title" id="page-title">Dashboard</div>
+      <div class="topbar-right">
+        <button class="btn-ghost" data-page="analytics">View Analytics</button>
+        <button class="btn-primary" data-page="waste">+ New Analysis</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="grid-4c stagger" id="dash-stats">
+        <div class="stat-card"><div class="stat-val" style="color:var(--loom)" id="d-analyses">—</div><div class="stat-label">Total Analyses</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--indigo)" id="d-waste">—</div><div class="stat-label">Waste Processed (kg)</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--turmeric)" id="d-cutting">—</div><div class="stat-label">Cutting Runs</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--madder)" id="d-dye">—</div><div class="stat-label">Dye Formulas</div></div>
+      </div>
+      <div class="grid-2c">
+        <div class="card">
+          <div class="card-title">Recent Waste Analyses</div>
+          <div class="card-sub">Your last 5 AI analysis runs</div>
+          <div id="dash-recent">
+            <div class="loading"><div class="shuttle-loader"><div class="warp"></div><div class="weft"></div><div class="bobbin"></div></div><div class="loading-text">Loading…</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Factory Profile</div>
+          <div class="card-sub">Your registered factory details</div>
+          <div id="dash-profile">
+            <div class="loading"><div class="shuttle-loader"><div class="warp"></div><div class="weft"></div><div class="bobbin"></div></div><div class="loading-text">Loading…</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WASTE ANALYZER -->
+    <div id="page-waste" class="page">
+      <div class="grid-2c">
+        <div class="card">
+          <div class="card-title">🔬 Waste Material Input</div>
+          <div class="card-sub">Enter your leftover textile parameters — ML powered, no API needed</div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Fabric Type</label>
+              <select class="form-select" id="w-fabric">
+                <option value="cotton">Cotton</option><option value="polyester">Polyester</option>
+                <option value="denim">Denim</option><option value="silk">Silk</option>
+                <option value="linen">Linen</option><option value="wool">Wool</option>
+                <option value="nylon">Nylon</option><option value="rayon">Rayon</option>
+                <option value="jute">Jute</option><option value="canvas">Canvas</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Condition</label>
+              <select class="form-select" id="w-cond">
+                <option value="excellent">Excellent</option><option value="good" selected>Good</option>
+                <option value="fair">Fair</option><option value="poor">Poor</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label class="form-label">Quantity (kg)</label><input class="form-input" id="w-qty" type="number" value="320"/></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">GSM (fabric weight)</label><input class="form-input" id="w-gsm" type="number" value="180"/></div>
+            <div class="form-group"><label class="form-label">Weave Type</label>
+              <select class="form-select" id="w-weave">
+                <option value="plain">Plain</option><option value="twill">Twill</option>
+                <option value="satin">Satin</option><option value="knit">Knit</option><option value="non-woven">Non-woven</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label class="form-label">Fiber Ratio</label><input class="form-input" id="w-fiber" value="70% Cotton, 30% Polyester"/></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Current Color</label><input class="form-input" id="w-color" value="Indigo Blue"/></div>
+            <div class="form-group"><label class="form-label">Color Family</label>
+              <select class="form-select" id="w-colorfam">
+                <option value="blue">Blue</option><option value="green">Green</option><option value="red">Red</option>
+                <option value="black">Black</option><option value="white">White</option><option value="natural">Natural</option>
+                <option value="grey">Grey</option><option value="brown">Brown</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Usable Area %</label><input class="form-input" id="w-usable" type="number" value="75"/></div>
+            <div class="form-group"><label class="form-label">Industry Type</label>
+              <select class="form-select" id="w-industry">
+                <option value="garment">Garment</option><option value="home_textile">Home Textile</option>
+                <option value="denim">Denim</option><option value="sportswear">Sportswear</option>
+                <option value="technical_textile">Technical Textile</option><option value="upholstery">Upholstery</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-full" onclick="runWaste()">Run ML Analysis</button>
+          <div class="field-error" id="waste-error" style="margin-top:10px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">✦ ML Recommendations</div>
+          <div class="card-sub">Top 5 reuse products predicted by local model</div>
+          <div id="waste-result"><div class="empty"><div class="empty-icon">🔬</div>Enter parameters and run analysis</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WASTE FORECASTER -->
+    <div id="page-forecast" class="page">
+      <div class="grid-2c">
+        <div class="card">
+          <div class="card-title">📈 Production Order Input</div>
+          <div class="card-sub">Enter your upcoming order — AI predicts waste before cutting starts</div>
+          <div class="form-group">
+            <label class="form-label">Product Type</label>
+            <select class="form-select" id="f-product">
+              <option>T-Shirt</option><option>Trouser</option><option>Jacket</option><option>Saree</option>
+              <option>Bed Sheet</option><option>Curtain</option><option>Towel</option>
+              <option>Denim Jeans</option><option>Kurta</option><option>Sportswear</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fabric Type</label>
+            <select class="form-select" id="f-fabric">
+              <option value="cotton">Cotton</option><option value="polyester">Polyester</option>
+              <option value="denim">Denim</option><option value="silk">Silk</option>
+              <option value="linen">Linen</option><option value="wool">Wool</option>
+              <option value="nylon">Nylon</option><option value="rayon">Rayon</option>
+              <option value="jute">Jute</option><option value="canvas">Canvas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Order Quantity (units)</label>
+            <input class="form-input" id="f-qty" type="number" value="5000"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cloth Roll Width (cm)</label>
+            <select class="form-select" id="f-width">
+              <option value="90">90 cm</option><option value="115">115 cm</option>
+              <option value="150" selected>150 cm</option><option value="180">180 cm</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Planned Start Date</label>
+            <input class="form-input" id="f-date" type="date"/>
+          </div>
+          <button class="btn-full" onclick="runForecast()">Forecast Waste Output</button>
+          <div class="field-error" id="forecast-error" style="margin-top:10px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">📊 Predicted Waste Breakdown</div>
+          <div class="card-sub">ML model predicts waste by category before production begins</div>
+          <div id="forecast-result">
+            <div class="empty"><div class="empty-icon">📈</div>Enter order details to forecast waste</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUTTING OPTIMIZER -->
+    <div id="page-cutting" class="page">
+      <div class="grid-2c">
+        <div class="card">
+          <div class="card-title">✂️ Cutting Layout Input</div>
+          <div class="card-sub">Define cloth and pattern requirements</div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Length (cm)</label><input class="form-input" id="c-len" type="number" value="300"/></div>
+            <div class="form-group"><label class="form-label">Width (cm)</label><input class="form-input" id="c-wid" type="number" value="150"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Pattern Type</label>
+            <select class="form-select" id="c-pattern">
+              <option>T-Shirt</option><option>Trouser</option><option>Jacket</option><option>Bag</option><option>Insulation Panel</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Optimization Goal</label>
+            <select class="form-select" id="c-goal">
+              <option>Maximum yield - minimize waste</option>
+              <option>Fastest cutting path</option>
+              <option>Best grain alignment</option>
+            </select>
+          </div>
+          <button class="btn-full" onclick="runCutting()">Generate Cutting Layout</button>
+          <div class="field-error" id="cutting-error" style="margin-top:10px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">📐 Optimized Layout</div>
+          <div class="card-sub">AI-generated cutting pattern</div>
+          <div id="cutting-result"><div class="empty"><div class="empty-icon">✂️</div>Enter details and generate layout</div></div>
+        </div>
+      </div>
+      <div class="card" id="silhouette-card" style="display:none;">
+        <div class="card-title">👕 Assembled Product Preview</div>
+        <div class="card-sub">This is what these pieces become when sewn together</div>
+        <div id="silhouette-result" style="display:flex;justify-content:center;padding:20px;"></div>
+      </div>
+    </div>
+
+    <!-- DYE OPTIMIZER -->
+    <div id="page-dye" class="page">
+      <div class="grid-2c">
+        <div class="card">
+          <div class="card-title">🎨 Dye Formula Input</div>
+          <div class="card-sub">Define current and target dye parameters</div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Current Color</label><input class="form-input" id="d-current" value="Indigo Blue"/></div>
+            <div class="form-group"><label class="form-label">Target Color</label><input class="form-input" id="d-target" value="Forest Green"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Fiber Type</label>
+            <select class="form-select" id="d-fiber">
+              <option>100% Cotton</option><option>Polyester-Cotton Blend</option>
+              <option>Recycled Polyester</option><option>Linen</option><option>Wool</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Batch Weight (kg)</label><input class="form-input" id="d-weight" type="number" value="50"/></div>
+          <button class="btn-full" onclick="runDye()">Calculate Dye Formula</button>
+          <div class="field-error" id="dye-error" style="margin-top:10px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚗️ Optimized Dye Formula</div>
+          <div class="card-sub">AI-recommended formula</div>
+          <div id="dye-result"><div class="empty"><div class="empty-icon">🎨</div>Select colors and calculate formula</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARKETPLACE -->
+    <div id="page-marketplace" class="page">
+      <div class="grid-2c">
+        <div class="card">
+          <div class="card-title">📦 Post Waste Listing</div>
+          <div class="card-sub">List your surplus waste for other factories</div>
+          <div class="form-group"><label class="form-label">Material Type</label><input class="form-input" id="m-type" value="Cotton offcuts"/></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Quantity (kg)</label><input class="form-input" id="m-qty" type="number" value="320"/></div>
+            <div class="form-group"><label class="form-label">Price (₹/kg)</label><input class="form-input" id="m-price" type="number" value="12"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Location</label><input class="form-input" id="m-loc" value="Coimbatore, Tamil Nadu"/></div>
+          <div class="form-group"><label class="form-label">Description</label><input class="form-input" id="m-desc" value="Fine quality cotton offcuts from cutting process"/></div>
+          <button class="btn-full" onclick="runMarket()">Find AI Buyer Matches</button>
+          <div class="field-error" id="market-error" style="margin-top:10px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">🤝 AI Buyer Matches</div>
+          <div class="card-sub">Matched buyers for your waste</div>
+          <div id="market-result"><div class="empty"><div class="empty-icon">🔄</div>Post a listing to find matches</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🌐 All Active Listings</div>
+        <div class="card-sub">Live waste listings from all factories</div>
+        <div id="all-listings">
+          <div class="loading"><div class="shuttle-loader"><div class="warp"></div><div class="weft"></div><div class="bobbin"></div></div><div class="loading-text">Loading listings…</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div id="page-analytics" class="page">
+      <div class="grid-4c">
+        <div class="stat-card"><div class="stat-val" style="color:var(--loom)" id="a-analyses">—</div><div class="stat-label">♻️ Total Analyses</div><div class="stat-change">This factory</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--indigo)" id="a-waste">—</div><div class="stat-label">🏭 Waste Processed kg</div><div class="stat-change">All time</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--turmeric)" id="a-cutting">—</div><div class="stat-label">✂️ Cutting Runs</div><div class="stat-change">All time</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--madder)" id="a-listings">—</div><div class="stat-label">📦 Marketplace Listings</div><div class="stat-change">Active</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Recent Waste Analyses History</div>
+        <div class="card-sub">Last 5 analyses from your factory</div>
+        <div id="analytics-history">
+          <div class="loading"><div class="shuttle-loader"><div class="warp"></div><div class="weft"></div><div class="bobbin"></div></div><div class="loading-text">Loading…</div></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</div>
+
+<script src="{% static 'js/api.js' %}"></script>
+<script src="{% static 'js/auth.js' %}"></script>
+<script src="{% static 'js/nav.js' %}"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+<script src="{% static 'js/waste.js' %}"></script>
+<script src="{% static 'js/forecast.js' %}"></script>
+<script src="{% static 'js/cutting.js' %}"></script>
+<script src="{% static 'js/dye.js' %}"></script>
+<script src="{% static 'js/marketplace.js' %}"></script>
+<script src="{% static 'js/analytics.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
